@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Divyanshi❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+background:linear-gradient(120deg,#ff758c,#ff7eb3);
+color:white;
+overflow-x:hidden;
+}
+
+h1{margin-top:20px;}
+
+#countdown{
+font-size:22px;
+margin-top:10px;
+}
+
+/* CAKE */
+#cakeArea{
+margin-top:40px;
+position:relative;
+height:220px;
+}
+
+.cake{
+width:220px;
+height:140px;
+margin:auto;
+position:relative;
+}
+
+.half{
+position:absolute;
+width:50%;
+height:100%;
+top:0;
+background:#ff4d6d;
+border-radius:10px;
+transition:0.8s ease;
+}
+
+.left{
+left:0;
+border-right:2px solid white;
+}
+
+.right{
+right:0;
+border-left:2px solid white;
+}
+
+.cut .left{
+transform:translateX(-70px) rotate(-12deg);
+}
+
+.cut .right{
+transform:translateX(70px) rotate(12deg);
+}
+
+/* Knife */
+.knife{
+width:140px;
+height:10px;
+background:silver;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+cursor:pointer;
+border-radius:5px;
+transition:0.5s;
+}
+
+/* Gallery */
+.gallery{
+margin-top:30px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+}
+
+.gallery img{
+width:110px;
+height:110px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* Message */
+.message{
+display:none;
+margin-top:30px;
+font-size:22px;
+white-space:pre-line;
+padding:10px;
+}
+
+/* Hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 5s linear infinite;
+}
+@keyframes float{
+to{transform:translateY(-100vh);}
+}
+
+/* Confetti */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy 20th Birthday Divyanshi 🎉</h1>
+<div id="countdown"></div>
+
+<p>Click knife to cut cake 🔪🎂</p>
+
+<div id="cakeArea">
+  <div class="cake" id="cake">
+    <div class="half left"></div>
+    <div class="half right"></div>
+  </div>
+  <div class="knife" id="knife"></div>
+</div>
+
+<!-- Photos -->
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+
+<div class="message" id="message"></div>
+
+<canvas id="confetti"></canvas>
+
+<audio id="song">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_5b7a98.mp3">
+</audio>
+
+<script>
+
+/* COUNTDOWN */
+let birthday=new Date("2026-04-25 00:00:00").getTime(); // CHANGE DATE
+
+setInterval(()=>{
+let now=new Date().getTime();
+let diff=birthday-now;
+
+if(diff<0){
+document.getElementById("countdown").innerHTML="🎉 It's her birthday!";
+return;
+}
+
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((diff%(1000*60*60))/(1000*60));
+
+document.getElementById("countdown").innerHTML=
+`⏳ ${d}d ${h}h ${m}m left`;
+},1000);
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+
+/* CAKE CUT */
+let knife=document.getElementById("knife");
+let cake=document.getElementById("cake");
+let msg=document.getElementById("message");
+let song=document.getElementById("song");
+
+knife.onclick=function(){
+cake.classList.add("cut");
+knife.style.transform="translate(-50%,-50%) rotate(90deg)";
+song.play();
+startConfetti();
+showMessage();
+knife.style.pointerEvents="none";
+};
+
+/* MESSAGE */
+let text=`❤️ Divyanshi, My love ❤️
+
+Happy 20th Birthday to the most special person in my life.
+
+You make my world brighter every day.
+Your smile is my happiness.
+
+I promise to always stand by you and love you endlessly ❤️
+
+Happy Birthday Beautiful 🎂`;
+
+let i=0;
+
+function showMessage(){
+msg.style.display="block";
+function type(){
+if(i<text.length){
+msg.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,30);
+}
+}
+type();
+}
+
+/* CONFETTI */
+let canvas=document.getElementById("confetti");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+for(let i=0;i<100;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*5+2
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+for(let p of pieces){
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+p.y+=2;
+if(p.y>canvas.height)p.y=0;
+}
+}
+
+function startConfetti(){
+setInterval(draw,20);
+}
+
+</script>
+
+</body>
+</html>
